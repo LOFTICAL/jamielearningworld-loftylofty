@@ -4,14 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#10172b">
     <title>Jamie's Learning World</title>
     <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
 
 <header>
-    <a class="logo" href="#home">🌎 Jamie's Learning World</a>
+    <a href="#home" class="logo">🌎 Jamie's Learning World</a>
+
     <nav>
         <a href="#home">Home</a>
         <a href="#classrooms">Classrooms</a>
@@ -20,209 +21,323 @@
 </header>
 
 <main>
+
+    <!-- HOMEPAGE -->
     <section class="hero" id="home">
-        <div>
-            <span class="eyebrow">LEARN • PLAY • IMPROVE</span>
-            <h1>Welcome to<br>Jamie's World!</h1>
-            <p>
-                Explore chess, improve your vocabulary,
-                and challenge yourself with interactive lessons.
-            </p>
+
+        <div class="hero-content">
+            <span class="eyebrow">✨ YOUR ADVENTURE STARTS HERE</span>
+
+            <h1>
+                Welcome to<br>
+                <span class="animated-title">Jamie's World!</span>
+            </h1>
+
+            <p id="heroText">Ready to sharpen your mind?</p>
+
             <a href="#classrooms" class="main-button">
-                Explore Classrooms →
+                🚀 Start Learning
             </a>
         </div>
-        <div class="hero-icon">🌎</div>
+
+        <div class="hero-icon floating">🌎</div>
+
     </section>
 
-    <section id="classrooms">
-        <h2>Your Classrooms</h2>
-        <p class="subtitle">Choose your learning adventure.</p>
+    <!-- CLASSROOMS -->
+    <section class="section" id="classrooms">
+
+        <div class="section-heading">
+            <span class="eyebrow">CHOOSE YOUR CHALLENGE</span>
+            <h2>Your Classrooms</h2>
+            <p>Two games. Countless ways to improve.</p>
+        </div>
 
         <div class="classroom-grid">
-            <article class="classroom chess">
-                <div class="class-icon">♟️</div>
-                <span>STRATEGY</span>
+
+            <article class="classroom chess-card">
+                <div class="classroom-icon">♟️</div>
+                <span class="card-tag">STRATEGY</span>
                 <h3>Chess Academy</h3>
-                <p>Learn chess rules, master tactics, and improve your game.</p>
+                <p>
+                    Learn chess, discover powerful tactics,
+                    and become a smarter player.
+                </p>
                 <button onclick="openClassroom('chess')">
-                    Enter Classroom →
+                    Enter Chess Academy →
                 </button>
             </article>
 
-            <article class="classroom wordbomb">
-                <div class="class-icon">💣</div>
-                <span>VOCABULARY</span>
+            <article class="classroom word-card">
+                <div class="classroom-icon">💣</div>
+                <span class="card-tag">VOCABULARY</span>
                 <h3>Word Bomb Lab</h3>
-                <p>Train your vocabulary and find words under pressure.</p>
+                <p>
+                    Think quickly, discover new words,
+                    and master tricky letter combinations.
+                </p>
                 <button onclick="openClassroom('wordbomb')">
-                    Enter Classroom →
+                    Enter Word Bomb Lab →
                 </button>
             </article>
+
         </div>
     </section>
 
-    <section id="progress">
-        <h2>Your Progress</h2>
-        <div class="progress-card">
-            <h3>Learning achievements</h3>
-            <p id="progressText">0 / 12 lessons completed</p>
-            <div class="progress-bar">
-                <div id="progressFill"></div>
+    <!-- PROGRESS -->
+    <section class="section progress-section" id="progress">
+
+        <div class="section-heading">
+            <span class="eyebrow">YOUR JOURNEY</span>
+            <h2>Learning Progress</h2>
+            <p>Every completed lesson brings you closer to mastery.</p>
+        </div>
+
+        <div class="progress-panel">
+            <div class="progress-top">
+                <h3>🏆 Your achievements</h3>
+                <span id="progressText">0 / 12 completed</span>
             </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <p id="progressMessage">Your learning adventure starts now!</p>
         </div>
+
     </section>
 
-    <section id="lessonArea" class="lesson-area">
-        <button class="back-button" onclick="closeClassroom()">
-            ← Back to classrooms
-        </button>
+    <!-- LESSON AREA -->
+    <section class="section lesson-area" id="lessonArea">
+
+        <div class="lesson-header">
+            <div>
+                <span class="eyebrow">CLASSROOM</span>
+                <h2 id="lessonTitle">Lessons</h2>
+            </div>
+
+            <button class="close-button" onclick="closeClassroom()">
+                ✕ Close
+            </button>
+        </div>
+
         <div id="lessonContent"></div>
+
     </section>
+
 </main>
 
 <footer>
-    Jamie's Learning World © 2026
+    <p>🌎 Jamie's Learning World © 2026</p>
+    <p>Learn • Play • Improve</p>
 </footer>
 
 <script>
-/* All JavaScript is included here.
-   No external /script.js dependency. */
-
 const lessons = {
     chess: [
         {
             title: "Introduction to Chess",
-            text: "Chess is a strategy game played by two players. White moves first. Your goal is to checkmate the opposing king.",
+            description: "Chess is a strategy board game played between two players. Each player starts with 16 pieces.",
             question: "Which player moves first?",
-            answers: ["Black", "White", "Either player"],
+            options: ["Black", "White", "Either player"],
             correct: 1,
             explanation: "White always makes the first move."
         },
         {
             title: "How the Pieces Move",
-            text: "The king moves one square in any direction. The queen moves in straight lines and diagonals. Rooks move straight, bishops diagonally, and knights move in an L-shape. Pawns usually move forward and capture diagonally.",
+            description: "Each chess piece has its own movement rules. Learning these is the foundation of chess.",
             question: "Which piece moves in an L-shape?",
-            answers: ["Bishop", "Knight", "Queen"],
+            options: ["Bishop", "Knight", "Rook"],
             correct: 1,
-            explanation: "The knight moves two squares in one direction and one perpendicular square."
+            explanation: "The knight moves in an L-shape and can jump over other pieces."
         },
         {
             title: "Special Chess Rules",
-            text: "Chess has special rules including castling, en passant, and pawn promotion. Promotion happens when a pawn reaches the final rank.",
-            question: "What can a pawn promote into?",
-            answers: ["Only a queen", "A queen, rook, bishop or knight", "A king"],
+            description: "Chess has special moves, including castling, en passant, and pawn promotion.",
+            question: "What happens when a pawn reaches the opposite end of the board?",
+            options: ["It disappears", "It becomes a queen or another piece", "It moves backwards"],
             correct: 1,
-            explanation: "A pawn can promote to a queen, rook, bishop or knight."
+            explanation: "A pawn can promote to a queen, rook, bishop, or knight."
         },
         {
             title: "Check and Checkmate",
-            text: "Check means the king is under attack. Checkmate means the king is in check and has no legal escape.",
-            question: "What ends a chess game with a winner?",
-            answers: ["Checkmate", "Castling", "Promotion"],
+            description: "A king is in check when an opponent attacks its square. Checkmate means the king cannot escape.",
+            question: "What ends a chess game immediately?",
+            options: ["Checkmate", "Moving a pawn", "Capturing a rook"],
             correct: 0,
-            explanation: "Checkmate ends the game. The player delivering it wins."
+            explanation: "Checkmate ends the game. The player whose king is checkmated loses."
         },
         {
             title: "Basic Chess Tactics",
-            text: "A fork attacks two or more pieces at once. A pin restricts a piece from moving because a more valuable piece is behind it. A skewer attacks a valuable piece first.",
+            description: "Forks, pins, and skewers are tactics that help you win material or gain an advantage.",
             question: "What is a fork?",
-            answers: ["Attacking two or more pieces", "Moving a pawn twice", "Protecting your king"],
+            options: [
+                "Attacking two or more pieces at once",
+                "Moving two pieces together",
+                "Protecting your king"
+            ],
             correct: 0,
-            explanation: "A fork creates multiple threats with one move."
+            explanation: "A fork attacks multiple enemy pieces at the same time."
         },
         {
             title: "Opening Principles",
-            text: "In the opening, try to control the center, develop your knights and bishops, and keep your king safe by castling when appropriate.",
+            description: "Good openings focus on controlling the centre, developing pieces, and keeping your king safe.",
             question: "What is a useful opening principle?",
-            answers: ["Move the same piece repeatedly", "Develop your pieces", "Move your queen immediately every game"],
-            correct: 1,
-            explanation: "Developing your pieces helps you control the board."
+            options: [
+                "Move the same piece repeatedly",
+                "Ignore the centre",
+                "Develop your pieces"
+            ],
+            correct: 2,
+            explanation: "Developing your pieces helps you control the board and prepare for the middle game."
         }
     ],
 
     wordbomb: [
         {
             title: "Introduction to Word Bomb",
-            text: "Word Bomb is a word game where you receive a letter combination and must find a valid word containing that combination.",
-            question: "What do you need to find?",
-            answers: ["A number", "A valid word", "A chess move"],
-            correct: 1,
-            explanation: "You need to find a word containing the given letters in order."
+            description: "Word Bomb is a vocabulary game where you think of words containing a given group of letters.",
+            question: "If the prompt is CAT, which word contains it?",
+            options: ["CATCH", "DOG", "BIRD"],
+            correct: 0,
+            explanation: "CATCH contains the letters CAT in order."
         },
         {
             title: "Understanding Letter Groups",
-            text: "A letter group must appear in the same order inside your word. For example, AKE appears in MAKE, CAKE and LAKES.",
+            description: "Letter groups can appear at the beginning, middle, or end of a word.",
             question: "Which word contains AKE?",
-            answers: ["APPLE", "MAKE", "CUP"],
+            options: ["APPLE", "MAKE", "TREE"],
             correct: 1,
-            explanation: "MAKE contains A-K-E in the correct order."
+            explanation: "MAKE contains AKE at the end."
         },
         {
             title: "Building Your Vocabulary",
-            text: "Learning prefixes, suffixes, and common word patterns can help you find words faster.",
+            description: "Learning word endings and beginnings can help you find answers faster.",
             question: "Which word contains ING?",
-            answers: ["RUNNING", "TABLE", "CLOUD"],
+            options: ["RUNNING", "TABLE", "CLOUD"],
             correct: 0,
-            explanation: "RUNNING contains the letter group ING."
+            explanation: "RUNNING contains ING at the end."
         },
         {
             title: "Finding Words Quickly",
-            text: "Look for common letter combinations and think of multiple possible words. Practice helps you recognize patterns.",
+            description: "Recognising common letter combinations can make you faster at finding words.",
             question: "Which word contains STR?",
-            answers: ["WATER", "STRING", "APPLE"],
+            options: ["PLANE", "STRING", "HOUSE"],
             correct: 1,
-            explanation: "STRING begins with STR."
+            explanation: "STRING starts with STR."
         },
         {
             title: "Difficult Letter Combinations",
-            text: "Some letter groups are less common. Try thinking of longer words, compound words, and different word endings.",
+            description: "Some letter combinations are less common. Practise recognising them in different words.",
             question: "Which word contains OUGH?",
-            answers: ["THOUGHT", "MOUSE", "PLANT"],
+            options: ["THOUGHT", "TRAIN", "SMILE"],
             correct: 0,
             explanation: "THOUGHT contains OUGH."
         },
         {
             title: "Advanced Word Challenges",
-            text: "Advanced rounds require quick thinking and a broad vocabulary. Remember that the actual game's dictionary decides which answers are accepted.",
-            question: "Which word contains EARTH?",
-            answers: ["HEART", "EARTHQUAKE", "BOTH"],
+            description: "Longer words can contain surprising letter combinations. Look carefully!",
+            question: "Which word contains EARTH in that exact order?",
+            options: ["HEART", "EARTHQUAKE", "MOUSE"],
             correct: 1,
-            explanation: "Both HEART and EARTHQUAKE contain EARTH? HEART does not contain the letters E-A-R-T-H in that order, so EARTHQUAKE is the valid answer. The correct answer is actually the second option.",
+            explanation: "EARTHQUAKE contains E-A-R-T-H in that order."
         }
     ]
 };
 
-let completed = JSON.parse(
-    localStorage.getItem("jamieCompleted") || "[]"
-);
+let completed = [];
+
+try {
+    const saved = JSON.parse(
+        localStorage.getItem("jamieCompleted") || "[]"
+    );
+
+    if (Array.isArray(saved)) {
+        completed = saved;
+    }
+} catch (error) {
+    completed = [];
+}
 
 let activeClassroom = null;
 
+const heroMessages = [
+    "Ready to sharpen your mind? 🧠",
+    "Every champion starts somewhere! 🏆",
+    "Think faster. Learn smarter. 🚀",
+    "Your next challenge awaits! ⚡",
+    "Can you master both classrooms? 👀",
+    "Time to become a Word Bomb legend! 💣",
+    "Make your next chess move count! ♟️"
+];
+
+let messageIndex = 0;
+
+// ROTATING HOMEPAGE TEXT
+function rotateMessage() {
+    const text = document.getElementById("heroText");
+
+    if (!text) return;
+
+    text.style.opacity = "0";
+
+    setTimeout(() => {
+        messageIndex = (messageIndex + 1) % heroMessages.length;
+        text.textContent = heroMessages[messageIndex];
+        text.style.opacity = "1";
+    }, 300);
+}
+
+const heroText = document.getElementById("heroText");
+
+if (heroText) {
+    heroText.style.transition = "opacity .3s ease";
+    setInterval(rotateMessage, 3000);
+}
+
+// OPEN A CLASSROOM
 function openClassroom(name) {
     activeClassroom = name;
 
-    const classroom = lessons[name];
     const area = document.getElementById("lessonArea");
     const content = document.getElementById("lessonContent");
 
+    const isChess = name === "chess";
+
+    document.getElementById("lessonTitle").textContent =
+        isChess ? "♟️ Chess Academy" : "💣 Word Bomb Lab";
+
     content.innerHTML = `
-        <h2>${name === "chess" ? "♟️" : "💣"} ${name === "chess" ? "Chess Academy" : "Word Bomb Lab"}</h2>
-        <p>Choose a lesson to begin.</p>
+        <p class="classroom-intro">
+            ${isChess
+                ? "Master the board, one lesson at a time."
+                : "Expand your vocabulary and improve your word skills."}
+        </p>
 
         <div class="lesson-list">
-            ${classroom.map((lesson, index) => {
+            ${lessons[name].map((lesson, index) => {
                 const id = name + "-" + index;
                 const done = completed.includes(id);
 
                 return `
-                    <article class="lesson-item">
-                        <h3>Lesson ${index + 1}: ${lesson.title}</h3>
-                        <span>${done ? "✅ Completed" : "📖 Not completed"}</span>
-                        <button onclick="startLesson(${index})">
-                            ${done ? "Review Lesson" : "Start Lesson →"}
-                        </button>
-                    </article>
+                    <button
+                        class="lesson-item ${done ? "completed" : ""}"
+                        onclick="startLesson(${index})"
+                    >
+                        <span class="lesson-number">
+                            ${done ? "✓" : String(index + 1).padStart(2, "0")}
+                        </span>
+
+                        <span class="lesson-name">
+                            <strong>${lesson.title}</strong>
+                            <small>${done ? "Completed" : "Start lesson →"}</small>
+                        </span>
+
+                        <span class="lesson-status">
+                            ${done ? "🏆" : "→"}
+                        </span>
+                    </button>
                 `;
             }).join("")}
         </div>
@@ -232,74 +347,129 @@ function openClassroom(name) {
     area.scrollIntoView({ behavior: "smooth" });
 }
 
+// START A LESSON
 function startLesson(index) {
     const lesson = lessons[activeClassroom][index];
+
     const id = activeClassroom + "-" + index;
+    const alreadyCompleted = completed.includes(id);
 
     document.getElementById("lessonContent").innerHTML = `
-        <h2>${lesson.title}</h2>
-        <p class="lesson-description">${lesson.text}</p>
+        <div class="lesson-card">
 
-        <div class="quiz">
-            <h3>Knowledge Check</h3>
-            <p>${lesson.question}</p>
+            <span class="eyebrow">
+                LESSON ${index + 1} OF 6
+            </span>
 
-            <div class="answers">
-                ${lesson.answers.map((answer, i) => `
-                    <button onclick="checkAnswer(${index}, ${i})">
-                        ${answer}
-                    </button>
-                `).join("")}
+            <h3>${lesson.title}</h3>
+
+            <p class="lesson-description">
+                ${lesson.description}
+            </p>
+
+            <div class="question-box">
+                <h4>🧠 Quick Challenge</h4>
+                <p>${lesson.question}</p>
+
+                <div class="answer-options">
+                    ${lesson.options.map((option, choice) => `
+                        <button
+                            class="answer-button"
+                            onclick="checkAnswer(${index}, ${choice})"
+                        >
+                            ${option}
+                        </button>
+                    `).join("")}
+                </div>
+
+                <p class="feedback" id="feedback">
+                    ${alreadyCompleted
+                        ? "🏆 You've completed this lesson! Try the question again."
+                        : "Choose your answer above!"}
+                </p>
             </div>
 
-            <p id="feedback" aria-live="polite"></p>
-        </div>
+            <button class="back-button" onclick="openClassroom('${activeClassroom}')">
+                ← Back to lessons
+            </button>
 
-        <button class="back-button" onclick="openClassroom('${activeClassroom}')">
-            ← All Lessons
-        </button>
+        </div>
     `;
+
+    document.getElementById("lessonContent").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
 }
 
+// CHECK ANSWER
 function checkAnswer(index, choice) {
     const lesson = lessons[activeClassroom][index];
     const feedback = document.getElementById("feedback");
-    const id = activeClassroom + "-" + index;
+
+    if (!feedback) return;
 
     if (choice === lesson.correct) {
-        feedback.textContent = "✅ Correct! " + lesson.explanation;
+        feedback.textContent = "🏆 CORRECT! " + lesson.explanation;
         feedback.style.color = "#70e1c1";
+
+        const id = activeClassroom + "-" + index;
 
         if (!completed.includes(id)) {
             completed.push(id);
-            localStorage.setItem(
-                "jamieCompleted",
-                JSON.stringify(completed)
-            );
+
+            try {
+                localStorage.setItem(
+                    "jamieCompleted",
+                    JSON.stringify(completed)
+                );
+            } catch (error) {
+                console.warn("Progress could not be saved.", error);
+            }
+
             updateProgress();
         }
+
     } else {
-        feedback.textContent = "❌ Not quite. Try again!";
+        feedback.textContent = "💥 NOT QUITE! Give it another shot!";
         feedback.style.color = "#ffd477";
     }
 }
 
+// CLOSE CLASSROOM
 function closeClassroom() {
     document.getElementById("lessonArea").classList.remove("active");
-    document.getElementById("classrooms").scrollIntoView({
+    document.getElementById("lessonArea").scrollIntoView({
         behavior: "smooth"
     });
+    activeClassroom = null;
 }
 
+// UPDATE PROGRESS
 function updateProgress() {
-    const count = completed.length;
     const total = 12;
+    const count = Math.min(completed.length, total);
+    const percentage = (count / total) * 100;
 
     document.getElementById("progressText").textContent =
-        count + " / " + total + " lessons completed";
+        count + " / " + total + " completed";
 
     document.getElementById("progressFill").style.width =
-        Math.min(count / total * 100, 100) + "%";
+        percentage + "%";
+
+    let message = "Your learning adventure starts now!";
+
+    if (count === total) {
+        message = "🏆 AMAZING! You've completed every lesson!";
+    } else if (count >= 8) {
+        message = "🔥 You're becoming a learning champion!";
+    } else if (count >= 4) {
+        message = "⭐ Fantastic progress! Keep going!";
+    } else if (count > 0) {
+        message = "🚀 Great start! Keep learning!";
+    }
+
+    document.getElementById("progressMessage").textContent = message;
 }
 
 updateProgress();
