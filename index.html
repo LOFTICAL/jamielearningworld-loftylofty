@@ -2,478 +2,522 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jamie's Learning World</title>
-    <link rel="stylesheet" href="./style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jamie's Learning World</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 </head>
-
 <body>
 
 <header>
-    <a href="#home" class="logo">🌎 Jamie's Learning World</a>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#classrooms">Classrooms</a>
-        <a href="#progress">Progress</a>
-    </nav>
+  <h2>🌎 Jamie's Learning World</h2>
+  <nav>
+    <button onclick="page('home')">Home</button>
+    <button onclick="page('classrooms')">Classrooms</button>
+    <button onclick="page('arena')">Bot Arena</button>
+    <button onclick="page('progress')">Progress</button>
+  </nav>
 </header>
 
 <main>
+<section id="home" class="page active">
+  <div class="hero">
+    <p>LEARN • PRACTISE • LEVEL UP</p>
+    <h1>Welcome to <span>Jamie's Learning World</span></h1>
+    <p>Complete your lessons, challenge the bots, and become a champion.</p>
+    <button onclick="page('classrooms')">Enter Classrooms</button>
+    <button class="secondary" onclick="page('arena')">Bot Arena</button>
+  </div>
+  <h2>Your Progress</h2>
+  <div class="track"><div id="homeBar"></div></div>
+  <p id="homeCount">0 / 12 lessons completed</p>
+</section>
 
-    <!-- HOMEPAGE -->
-    <section class="hero" id="home">
+<section id="classrooms" class="page">
+  <h1>Your Classrooms</h1>
+  <div class="cards">
+    <article class="card">
+      <div class="art">♟️</div>
+      <h2>Chess Academy</h2>
+      <p>Learn chess from the basics to advanced tactics.</p>
+      <button onclick="openClass('chess')">Enter</button>
+    </article>
+    <article class="card">
+      <div class="art">💣</div>
+      <h2>Word Bomb Lab</h2>
+      <p>Improve your vocabulary and reaction speed.</p>
+      <button onclick="openClass('word')">Enter</button>
+    </article>
+  </div>
+  <div id="lessonList" class="card hidden"></div>
+</section>
 
-        <div class="hero-content">
-            <span class="eyebrow">✨ YOUR ADVENTURE STARTS HERE</span>
+<section id="lesson" class="page">
+  <button class="secondary" onclick="page('classrooms')">← Back</button>
+  <div id="lessonContent"></div>
+</section>
 
-            <h1>
-                Welcome to<br>
-                <span class="animated-title">Jamie's World!</span>
-            </h1>
+<section id="arena" class="page">
+  <h1>Bot Arena</h1>
+  <p>Choose your opponent and test your skills.</p>
+  <div class="tabs">
+    <button onclick="arenaTab('chess')">♟ Chess Bots</button>
+    <button onclick="arenaTab('word')">💣 Word Bomb Bot</button>
+  </div>
 
-            <p id="heroText">Ready to sharpen your mind?</p>
+  <div id="chessArena">
+    <h2>Choose your Chess Bot</h2>
+    <div id="botList" class="bot-grid"></div>
+    <div id="chessGame" class="card hidden"></div>
+  </div>
 
-            <a href="#classrooms" class="main-button">
-                🚀 Start Learning
-            </a>
-        </div>
+  <div id="wordArena" class="hidden">
+    <h2>Word Bomb Bot</h2>
+    <label>Difficulty:
+      <select id="wordDifficulty">
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+    </label>
+    <button onclick="startWord()">Start Game</button>
+    <div id="wordGame" class="card hidden"></div>
+  </div>
+</section>
 
-        <div class="hero-icon floating">🌎</div>
+<section id="progress" class="page">
+  <h1>Your Progress</h1>
+  <h2 id="progressCount">0 / 12</h2>
+  <div class="track"><div id="progressBar"></div></div>
+  <div id="progressList"></div>
+  <div id="graduation" class="card hidden">
+    <h2>🏆 Graduation Challenge Unlocked!</h2>
+    <p>You completed all 12 lessons. Now face the graduation chess bot!</p>
+    <button onclick="startGraduation()">Start Challenge</button>
+  </div>
+</section>
 
-    </section>
-
-    <!-- CLASSROOMS -->
-    <section class="section" id="classrooms">
-
-        <div class="section-heading">
-            <span class="eyebrow">CHOOSE YOUR CHALLENGE</span>
-            <h2>Your Classrooms</h2>
-            <p>Two games. Countless ways to improve.</p>
-        </div>
-
-        <div class="classroom-grid">
-
-            <article class="classroom chess-card">
-                <div class="classroom-icon">♟️</div>
-                <span class="card-tag">STRATEGY</span>
-                <h3>Chess Academy</h3>
-                <p>
-                    Learn chess, discover powerful tactics,
-                    and become a smarter player.
-                </p>
-                <button onclick="openClassroom('chess')">
-                    Enter Chess Academy →
-                </button>
-            </article>
-
-            <article class="classroom word-card">
-                <div class="classroom-icon">💣</div>
-                <span class="card-tag">VOCABULARY</span>
-                <h3>Word Bomb Lab</h3>
-                <p>
-                    Think quickly, discover new words,
-                    and master tricky letter combinations.
-                </p>
-                <button onclick="openClassroom('wordbomb')">
-                    Enter Word Bomb Lab →
-                </button>
-            </article>
-
-        </div>
-    </section>
-
-    <!-- PROGRESS -->
-    <section class="section progress-section" id="progress">
-
-        <div class="section-heading">
-            <span class="eyebrow">YOUR JOURNEY</span>
-            <h2>Learning Progress</h2>
-            <p>Every completed lesson brings you closer to mastery.</p>
-        </div>
-
-        <div class="progress-panel">
-            <div class="progress-top">
-                <h3>🏆 Your achievements</h3>
-                <span id="progressText">0 / 12 completed</span>
-            </div>
-
-            <div class="progress-track">
-                <div class="progress-fill" id="progressFill"></div>
-            </div>
-
-            <p id="progressMessage">Your learning adventure starts now!</p>
-        </div>
-
-    </section>
-
-    <!-- LESSON AREA -->
-    <section class="section lesson-area" id="lessonArea">
-
-        <div class="lesson-header">
-            <div>
-                <span class="eyebrow">CLASSROOM</span>
-                <h2 id="lessonTitle">Lessons</h2>
-            </div>
-
-            <button class="close-button" onclick="closeClassroom()">
-                ✕ Close
-            </button>
-        </div>
-
-        <div id="lessonContent"></div>
-
-    </section>
-
+<section id="celebration" class="page">
+  <div class="card celebration">
+    <div class="trophy">🏆</div>
+    <h1>You did it, Jamie!</h1>
+    <p>You completed every lesson and defeated the graduation bot!</p>
+    <h2>🎉 Congratulations! 🎉</h2>
+    <button onclick="page('arena')">Visit Bot Arena</button>
+    <button class="secondary" onclick="page('home')">Home</button>
+  </div>
+</section>
 </main>
 
-<footer>
-    <p>🌎 Jamie's Learning World © 2026</p>
-    <p>Learn • Play • Improve</p>
-</footer>
+<footer>© 2026 Jamie's Learning World</footer>
 
 <script>
-const lessons = {
-    chess: [
-        {
-            title: "Introduction to Chess",
-            description: "Chess is a strategy board game played between two players. Each player starts with 16 pieces.",
-            question: "Which player moves first?",
-            options: ["Black", "White", "Either player"],
-            correct: 1,
-            explanation: "White always makes the first move."
-        },
-        {
-            title: "How the Pieces Move",
-            description: "Each chess piece has its own movement rules. Learning these is the foundation of chess.",
-            question: "Which piece moves in an L-shape?",
-            options: ["Bishop", "Knight", "Rook"],
-            correct: 1,
-            explanation: "The knight moves in an L-shape and can jump over other pieces."
-        },
-        {
-            title: "Special Chess Rules",
-            description: "Chess has special moves, including castling, en passant, and pawn promotion.",
-            question: "What happens when a pawn reaches the opposite end of the board?",
-            options: ["It disappears", "It becomes a queen or another piece", "It moves backwards"],
-            correct: 1,
-            explanation: "A pawn can promote to a queen, rook, bishop, or knight."
-        },
-        {
-            title: "Check and Checkmate",
-            description: "A king is in check when an opponent attacks its square. Checkmate means the king cannot escape.",
-            question: "What ends a chess game immediately?",
-            options: ["Checkmate", "Moving a pawn", "Capturing a rook"],
-            correct: 0,
-            explanation: "Checkmate ends the game. The player whose king is checkmated loses."
-        },
-        {
-            title: "Basic Chess Tactics",
-            description: "Forks, pins, and skewers are tactics that help you win material or gain an advantage.",
-            question: "What is a fork?",
-            options: [
-                "Attacking two or more pieces at once",
-                "Moving two pieces together",
-                "Protecting your king"
-            ],
-            correct: 0,
-            explanation: "A fork attacks multiple enemy pieces at the same time."
-        },
-        {
-            title: "Opening Principles",
-            description: "Good openings focus on controlling the centre, developing pieces, and keeping your king safe.",
-            question: "What is a useful opening principle?",
-            options: [
-                "Move the same piece repeatedly",
-                "Ignore the centre",
-                "Develop your pieces"
-            ],
-            correct: 2,
-            explanation: "Developing your pieces helps you control the board and prepare for the middle game."
-        }
-    ],
+// ========================================
+// LESSONS: 6 CHESS + 6 WORD BOMB
+// ========================================
 
-    wordbomb: [
-        {
-            title: "Introduction to Word Bomb",
-            description: "Word Bomb is a vocabulary game where you think of words containing a given group of letters.",
-            question: "If the prompt is CAT, which word contains it?",
-            options: ["CATCH", "DOG", "BIRD"],
-            correct: 0,
-            explanation: "CATCH contains the letters CAT in order."
-        },
-        {
-            title: "Understanding Letter Groups",
-            description: "Letter groups can appear at the beginning, middle, or end of a word.",
-            question: "Which word contains AKE?",
-            options: ["APPLE", "MAKE", "TREE"],
-            correct: 1,
-            explanation: "MAKE contains AKE at the end."
-        },
-        {
-            title: "Building Your Vocabulary",
-            description: "Learning word endings and beginnings can help you find answers faster.",
-            question: "Which word contains ING?",
-            options: ["RUNNING", "TABLE", "CLOUD"],
-            correct: 0,
-            explanation: "RUNNING contains ING at the end."
-        },
-        {
-            title: "Finding Words Quickly",
-            description: "Recognising common letter combinations can make you faster at finding words.",
-            question: "Which word contains STR?",
-            options: ["PLANE", "STRING", "HOUSE"],
-            correct: 1,
-            explanation: "STRING starts with STR."
-        },
-        {
-            title: "Difficult Letter Combinations",
-            description: "Some letter combinations are less common. Practise recognising them in different words.",
-            question: "Which word contains OUGH?",
-            options: ["THOUGHT", "TRAIN", "SMILE"],
-            correct: 0,
-            explanation: "THOUGHT contains OUGH."
-        },
-        {
-            title: "Advanced Word Challenges",
-            description: "Longer words can contain surprising letter combinations. Look carefully!",
-            question: "Which word contains EARTH in that exact order?",
-            options: ["HEART", "EARTHQUAKE", "MOUSE"],
-            correct: 1,
-            explanation: "EARTHQUAKE contains E-A-R-T-H in that order."
-        }
-    ]
+const lessons = {
+chess: [
+["Introduction to Chess",[
+["How many squares are on a chessboard?",["32","64","48","100"],1],
+["How many players are in chess?",["1","2","3","4"],1],
+["What is the goal?",["Capture every piece","Checkmate","Promote a pawn","Capture the queen"],1],
+["How many pieces does each player start with?",["12","14","16","18"],2],
+["Which colour moves first?",["Black","White"],1],
+["Which piece moves diagonally?",["Rook","Bishop","Knight","Pawn"],1],
+["How many kings does each player have?",["1","2","3"],0],
+["What is a stalemate?",["A draw","A checkmate","A capture"],0],
+["Can a king move into check?",["Yes","No"],1],
+["How many squares are on each side of the board?",["6","7","8"],2]
+]],
+["Piece Movement",[
+["How does a rook move?",["Diagonally","Straight lines","L-shape"],1],
+["How does a bishop move?",["Diagonally","Straight lines","L-shape"],0],
+["Which piece moves in an L-shape?",["Queen","Knight","Rook"],1],
+["Which piece combines rook and bishop movement?",["Queen","King","Pawn"],0],
+["How far does a king move normally?",["One square","Two squares","Three squares"],0],
+["How does a pawn normally move?",["Forward","Backward","Sideways"],0],
+["How does a pawn capture?",["Straight","Diagonally forward","Backward"],1],
+["Which piece can jump over other pieces?",["Bishop","Knight","Rook"],1],
+["Can a queen move like a knight?",["Yes","No"],1],
+["Can a pawn move two squares on its first move?",["Yes, if clear","Never"],0]
+]],
+["Special Rules",[
+["What is castling?",["A king and rook move together","A pawn captures","A queen moves twice"],0],
+["Can you castle while in check?",["Yes","No"],1],
+["What happens when a pawn reaches the last rank?",["Promotes","Disappears","Becomes a king"],0],
+["What is en passant?",["A special pawn capture","A checkmate","A castle"],0],
+["Can you promote to a knight?",["Yes","No"],0],
+["Can you castle after your king has moved?",["Yes","No"],1],
+["Can a rook jump over pieces?",["Yes","No"],1],
+["What must be clear for castling?",["Squares between king and rook","Whole board"],0],
+["Can the king castle through check?",["Yes","No"],1],
+["What is underpromotion?",["Promoting to a piece other than a queen","Moving a pawn backwards"],0]
+]],
+["Check and Checkmate",[
+["What is check?",["King is under attack","Queen is captured"],0],
+["What is checkmate?",["King has no legal escape from check","A pawn promotes"],0],
+["Can you ignore check?",["Yes","No"],1],
+["Which move can escape check?",["Move king","Move unrelated piece"],0],
+["Can a king capture a protected piece?",["Yes","No"],1],
+["What is double check?",["Two attacks on the king","Two kings"],0],
+["What normally escapes double check?",["Moving the king","Moving a pawn"],0],
+["Is checkmate a win?",["Yes","No"],0],
+["Can stalemate be a draw?",["Yes","No"],0],
+["What should you protect?",["Your king","Only your queen"],0]
+]],
+["Chess Tactics",[
+["What is a fork?",["One piece attacks multiple targets","A type of castle"],0],
+["Which piece often creates forks?",["Knight","King","Rook"],0],
+["What is a pin?",["Moving a piece exposes a valuable piece","A pawn promotes"],0],
+["What is a skewer?",["Attack on a valuable piece exposing another behind it","A draw"],0],
+["What is a discovered attack?",["Moving a piece reveals another attack","A king moves"],0],
+["What is a hanging piece?",["An undefended piece","A promoted piece"],0],
+["What should you check before moving?",["Checks, captures, threats","Only your pieces"],0],
+["What is a sacrifice?",["Giving material for an advantage","Offering a draw"],0],
+["What is a trade?",["Exchanging pieces","Moving backwards"],0],
+["Why is a fork powerful?",["It creates multiple threats","It gives an extra turn"],0]
+]],
+["Opening Principles",[
+["What should you do early?",["Develop pieces","Move queen repeatedly"],0],
+["Why control the centre?",["Pieces gain influence","It wins instantly"],0],
+["Which pieces are often developed early?",["Knights and bishops","Only king"],0],
+["Why castle?",["Improve king safety","Capture a pawn"],0],
+["What is a common opening mistake?",["Moving queen too early","Developing knights"],0],
+["Should you move one piece repeatedly?",["Usually avoid it","Always do it"],0],
+["What is development?",["Activating pieces","Capturing every pawn"],0],
+["Where should your king be?",["Safe","In the centre forever"],0],
+["Why connect rooks?",["They support each other","They become queens"],0],
+["What is a good opening plan?",["Develop and control centre","Ignore threats"],0]
+]]
+],
+word: [
+["Word Bomb Basics",[
+["What must your answer contain?",["The prompt","A number","Only the first letter"],0],
+["What happens when time runs out?",["You lose the turn","You get unlimited time"],0],
+["Which is a valid word?",["table","qzxq","asdf"],0],
+["Can the prompt be in the middle?",["Yes","No"],0],
+["Why does spelling matter?",["Words must be valid","It does not matter"],0],
+["What should you do when a prompt appears?",["Think of matching words","Wait"],0],
+["Can the prompt appear at the end?",["Yes","No"],0],
+["What checks whether a word exists?",["Dictionary","Timer"],0],
+["Is cat a word?",["Yes","No"],0],
+["What skill does Word Bomb practise?",["Vocabulary and speed","Drawing"],0]
+]],
+["Letter Groups",[
+["Which word contains STR?",["street","apple","cabin"],0],
+["Which word contains IGHT?",["bright","table","candy"],0],
+["Which word contains OUGH?",["thought","garden","silver"],0],
+["Which word contains TION?",["station","planet","window"],0],
+["Which word contains PRE?",["present","banana","yellow"],0],
+["Which word contains AIR?",["chair","stone","cloud"],0],
+["Which word contains PH?",["phone","table","water"],0],
+["Which word contains EE?",["cheese","plant","storm"],0],
+["Which word contains OUGH?",["enough","window","flower"],0],
+["Which word contains EIGH?",["eight","night","light"],0]
+]],
+["Vocabulary",[
+["Synonym for rapid?",["Quick","Slow","Quiet"],0],
+["What means very large?",["Enormous","Minute","Brief"],0],
+["Which is plural?",["Books","Book","Read"],0],
+["Which is an adjective?",["Careful","Carefully","Care"],0],
+["Correct spelling?",["Necessary","Neccessary","Necessery"],0],
+["Meaning of inspect?",["Examine","Ignore","Forget"],0],
+["Synonym for brave?",["Courageous","Timid","Sleepy"],0],
+["Which has a silent K?",["Knee","Kite","King"],0],
+["Which is a compound word?",["Sunflower","Sunny","Flowering"],0],
+["Meaning of unsure?",["Not certain","Very certain","Very happy"],0]
+]],
+["Finding Words Quickly",[
+["Prompt ING?",["running","runner","ran"],0],
+["Prompt ATE?",["crate","crayon","crowd"],0],
+["Prompt OOK?",["booklet","basket","button"],0],
+["Prompt AR?",["market","melon","music"],0],
+["Prompt UN?",["under","apple","stone"],0],
+["Prompt IGHT?",["sunlight","sunset","sunny"],0],
+["Prompt CH?",["teacher","river","garden"],0],
+["Prompt OO?",["smooth","small","smell"],0],
+["Prompt AKE?",["shaken","ship","shape"],0],
+["Prompt MENT?",["movement","movie","mountain"],0]
+]],
+["Difficult Combinations",[
+["Which contains XYL?",["xylophone","example","oxygen"],0],
+["Which contains PT?",["captain","cabin","candle"],0],
+["Which contains MN?",["column","common","cannon"],0],
+["Which contains DGE?",["bridge","bright","breeze"],0],
+["Which contains SCH?",["school","scarf","screen"],0],
+["Which contains WR?",["write","white","while"],0],
+["Which contains EAU?",["beauty","beacon","beaver"],0],
+["Which contains QU?",["quiet","quite","queen"],0],
+["Which contains TCH?",["catch","cash","case"],0],
+["Which contains OUGH?",["although","almost","always"],0]
+]],
+["Advanced Challenges",[
+["Which contains PHTH?",["phthisis","physics","phrase"],0],
+["Which contains EIGH?",["weight","white","while"],0],
+["Which contains SCR?",["describe","decide","deliver"],0],
+["Which contains SPL?",["splash","space","special"],0],
+["Which contains NTH?",["length","lemon","lesson"],0],
+["Which contains GUE?",["league","large","lounge"],0],
+["Which contains QUE?",["question","station","fiction"],0],
+["Which contains OUGH?",["thorough","throughout","thoughtful"],0],
+["Which contains SCRI?",["describe","script","scrimp"],0],
+["Which contains TION?",["attention","addition","station"],0]
+]]
+]
 };
 
-let completed = [];
+let done=JSON.parse(localStorage.getItem("jamieDone")||"[]");
+let group="chess",lessonIndex=0,qIndex=0,score=0,answered=false;
+let game=null, botElo=400, graduation=false;
+let dictionary=[],usedWords=new Set(),timer=null,timeLeft=12,promptWord="ing",wordScore=0;
 
-try {
-    const saved = JSON.parse(
-        localStorage.getItem("jamieCompleted") || "[]"
-    );
-
-    if (Array.isArray(saved)) {
-        completed = saved;
-    }
-} catch (error) {
-    completed = [];
+function page(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ updateProgress();
+}
+function openClass(g){
+ group=g;
+ const list=document.getElementById("lessonList");
+ list.classList.remove("hidden");
+ list.innerHTML="<h2>"+(g==="chess"?"Chess Academy":"Word Bomb Lab")+"</h2>";
+ lessons[g].forEach((l,i)=>{
+  const b=document.createElement("button");
+  b.className="lesson-item";
+  b.textContent=(done.includes(g+i)?"✓ ":"")+`Lesson ${i+1}: ${l[0]}`;
+  b.onclick=()=>startLesson(g,i);
+  list.appendChild(b);
+ });
+}
+function startLesson(g,i){
+ group=g;lessonIndex=i;qIndex=0;score=0;answered=false;
+ page("lesson");showQuestion();
+}
+function showQuestion(){
+ const q=lessons[group][lessonIndex][1][qIndex];
+ document.getElementById("lessonContent").innerHTML=`
+ <div class="card">
+ <p>LESSON ${lessonIndex+1} · QUESTION ${qIndex+1}/10</p>
+ <h2>${lessons[group][lessonIndex][0]}</h2>
+ <h3>${q[0]}</h3>
+ <div id="answers"></div>
+ <p id="feedback"></p>
+ <button id="next" disabled>Next Question →</button>
+ </div>`;
+ q[1].forEach((a,i)=>{
+  const b=document.createElement("button");
+  b.className="answer";
+  b.textContent=a;
+  b.onclick=()=>answer(i);
+  document.getElementById("answers").appendChild(b);
+ });
+ document.getElementById("next").onclick=nextQuestion;
+}
+function answer(i){
+ if(answered)return;answered=true;
+ const q=lessons[group][lessonIndex][1][qIndex];
+ if(i===q[2])score++;
+ document.querySelectorAll(".answer").forEach((b,j)=>{
+  b.disabled=true;
+  if(j===q[2])b.classList.add("correct");
+  else if(j===i)b.classList.add("wrong");
+ });
+ document.getElementById("feedback").textContent=i===q[2]?"Correct!":"Not quite. The correct answer is "+q[1][q[2]]+".";
+ document.getElementById("next").disabled=false;
+}
+function nextQuestion(){
+ if(qIndex<9){qIndex++;answered=false;showQuestion();return;}
+ const key=group+lessonIndex;
+ if(!done.includes(key)){done.push(key);localStorage.setItem("jamieDone",JSON.stringify(done));}
+ document.getElementById("lessonContent").innerHTML=`
+ <div class="card celebration">
+ <div class="trophy">🎉</div><h1>Lesson completed!</h1>
+ <h2>${score}/10</h2><p>${lessons[group][lessonIndex][0]}</p>
+ <button onclick="page('classrooms');openClass('${group}')">Back to lessons</button>
+ </div>`;
+ updateProgress();
+}
+function updateProgress(){
+ const n=done.length,p=n/12*100;
+ ["homeBar","progressBar"].forEach(id=>document.getElementById(id).style.width=p+"%");
+ document.getElementById("homeCount").textContent=n+" / 12 lessons completed";
+ document.getElementById("progressCount").textContent=n+" / 12";
+ document.getElementById("graduation").classList.toggle("hidden",n!==12);
+ const list=document.getElementById("progressList");list.innerHTML="";
+ ["chess","word"].forEach(g=>lessons[g].forEach((l,i)=>{
+  const d=document.createElement("p");d.textContent=(done.includes(g+i)?"✓ ":"○ ")+l[0];list.appendChild(d);
+ }));
 }
 
-let activeClassroom = null;
-
-const heroMessages = [
-    "Ready to sharpen your mind? 🧠",
-    "Every champion starts somewhere! 🏆",
-    "Think faster. Learn smarter. 🚀",
-    "Your next challenge awaits! ⚡",
-    "Can you master both classrooms? 👀",
-    "Time to become a Word Bomb legend! 💣",
-    "Make your next chess move count! ♟️"
+// ========================================
+// CHESS BOT ARENA
+// ========================================
+const tiers=[
+ [10,"Tiny Pawn"],[100,"Casual"],[400,"Club Starter"],[800,"Improving"],
+ [1200,"Intermediate"],[1600,"Advanced"],[2000,"Expert"],[2400,"Master"],
+ [2800,"Grandmaster"],[3200,"Legend"]
 ];
-
-let messageIndex = 0;
-
-// ROTATING HOMEPAGE TEXT
-function rotateMessage() {
-    const text = document.getElementById("heroText");
-
-    if (!text) return;
-
-    text.style.opacity = "0";
-
-    setTimeout(() => {
-        messageIndex = (messageIndex + 1) % heroMessages.length;
-        text.textContent = heroMessages[messageIndex];
-        text.style.opacity = "1";
-    }, 300);
+const botList=document.getElementById("botList");
+tiers.forEach(([elo,name])=>{
+ const b=document.createElement("button");
+ b.className="bot-card";
+ b.innerHTML=`<b>${elo} ELO</b><strong>${name}</strong><small>Challenge →</small>`;
+ b.onclick=()=>startChess(elo,false);
+ botList.appendChild(b);
+});
+function arenaTab(which){
+ document.getElementById("chessArena").classList.toggle("hidden",which!=="chess");
+ document.getElementById("wordArena").classList.toggle("hidden",which!=="word");
+}
+function startGraduation(){
+ if(done.length!==12)return;
+ startChess(1200,true);
+ page("arena");
+}
+function startChess(elo,isGrad){
+ if(typeof Chess==="undefined"){alert("Chess library failed to load. Please reload.");return;}
+ botElo=elo;graduation=isGrad;game=new Chess();
+ document.getElementById("chessGame").classList.remove("hidden");
+ drawBoard();
+}
+function drawBoard(){
+ const host=document.getElementById("chessGame");
+ const board=game.board();
+ const white={p:"♙",r:"♖",n:"♘",b:"♗",q:"♕",k:"♔"};
+ const black={p:"♟",r:"♜",n:"♞",b:"♝",q:"♛",k:"♚"};
+ let out=`<h2>${graduation?"Graduation Bot":botElo+" ELO Bot"}</h2><p>${game.turn()==="w"?"Your move":"Bot's move"} · You play White</p><div class="board">`;
+ board.forEach((row,r)=>row.forEach((p,c)=>{
+  const sq="abcdefgh"[c]+(8-r);
+  out+=`<button class="square ${(r+c)%2?"dark":"light"}" onclick="squareClick('${sq}')">${p?(p.color==="w"?white:black)[p.type]:""}</button>`;
+ }));
+ out+=`</div><p id="chessStatus"></p><button onclick="startChess(botElo,graduation)">Restart</button>`;
+ host.innerHTML=out;
+ if(game.game_over())chessResult();
+}
+let selected=null;
+function squareClick(sq){
+ if(game.game_over()||game.turn()!=="w")return;
+ const p=game.get(sq);
+ if(!selected){if(p&&p.color==="w"){selected=sq;document.getElementById("chessStatus").textContent="Selected "+sq;}return;}
+ let move=null;
+ try{move=game.move({from:selected,to:sq,promotion:"q"});}catch(e){}
+ selected=null;
+ drawBoard();
+ if(move&&!game.game_over())setTimeout(botMove,350);
+}
+function botMove(){
+ const moves=game.moves({verbose:true});
+ if(!moves.length)return;
+ const values={p:100,n:320,b:330,r:500,q:900,k:20000};
+ const ranked=moves.map(m=>{
+  let s=Math.random()*30;
+  if(m.captured)s+=values[m.captured];
+  if(m.promotion)s+=800;
+  if(["d4","e4","d5","e5"].includes(m.to))s+=25;
+  if(m.san.includes("#"))s+=10000;
+  return {m,s};
+ }).sort((a,b)=>b.s-a.s);
+ let count=botElo<=100?ranked.length:botElo<=400?Math.ceil(ranked.length*.5):botElo<=800?Math.ceil(ranked.length*.3):botElo<=1200?Math.ceil(ranked.length*.2):botElo<=1600?Math.ceil(ranked.length*.12):botElo<=2000?Math.ceil(ranked.length*.08):botElo<=2400?Math.ceil(ranked.length*.04):botElo<=2800?2:1;
+ const m=ranked[Math.floor(Math.random()*Math.max(1,count))].m;
+ game.move({from:m.from,to:m.to,promotion:"q"});
+ drawBoard();
+}
+function chessResult(){
+ const won=game.in_checkmate()&&game.turn()==="b";
+ document.getElementById("chessStatus").textContent=won?"You won!":game.in_draw()?"Draw!":"Bot wins!";
+ if(graduation&&won){
+  const b=document.createElement("button");b.textContent="Celebrate graduation 🎉";b.onclick=()=>page("celebration");
+  document.getElementById("chessGame").appendChild(b);
+ }
 }
 
-const heroText = document.getElementById("heroText");
-
-if (heroText) {
-    heroText.style.transition = "opacity .3s ease";
-    setInterval(rotateMessage, 3000);
+// ========================================
+// WORD BOMB BOT: DWYL DICTIONARY
+// ========================================
+async function loadWords(){
+ if(dictionary.length)return;
+ const urls=[
+ "https://raw.githubusercontent.com/dwyl/english-words/master/words_alpha.txt",
+ "https://raw.githubusercontent.com/dwyl/english-words/master/words_lower.txt"
+ ];
+ let error;
+ for(const url of urls){
+  try{
+   const r=await fetch(url);if(!r.ok)throw new Error("Download failed");
+   const text=await r.text();
+   dictionary=text.toLowerCase().split(/\r?\n/).filter(w=>/^[a-z]{3,18}$/.test(w));
+   if(dictionary.length>10000)return;
+  }catch(e){error=e;}
+ }
+ throw error||new Error("Dictionary unavailable");
 }
-
-// OPEN A CLASSROOM
-function openClassroom(name) {
-    activeClassroom = name;
-
-    const area = document.getElementById("lessonArea");
-    const content = document.getElementById("lessonContent");
-
-    const isChess = name === "chess";
-
-    document.getElementById("lessonTitle").textContent =
-        isChess ? "♟️ Chess Academy" : "💣 Word Bomb Lab";
-
-    content.innerHTML = `
-        <p class="classroom-intro">
-            ${isChess
-                ? "Master the board, one lesson at a time."
-                : "Expand your vocabulary and improve your word skills."}
-        </p>
-
-        <div class="lesson-list">
-            ${lessons[name].map((lesson, index) => {
-                const id = name + "-" + index;
-                const done = completed.includes(id);
-
-                return `
-                    <button
-                        class="lesson-item ${done ? "completed" : ""}"
-                        onclick="startLesson(${index})"
-                    >
-                        <span class="lesson-number">
-                            ${done ? "✓" : String(index + 1).padStart(2, "0")}
-                        </span>
-
-                        <span class="lesson-name">
-                            <strong>${lesson.title}</strong>
-                            <small>${done ? "Completed" : "Start lesson →"}</small>
-                        </span>
-
-                        <span class="lesson-status">
-                            ${done ? "🏆" : "→"}
-                        </span>
-                    </button>
-                `;
-            }).join("")}
-        </div>
-    `;
-
-    area.classList.add("active");
-    area.scrollIntoView({ behavior: "smooth" });
+const prompts=["ing","ate","str","ight","oo","ch","tion","air","pre","ment","ough","scr","un","ell","ake","ph"];
+function startWord(){
+ clearInterval(timer);usedWords=new Set();wordScore=0;timeLeft=12;
+ promptWord=prompts[Math.floor(Math.random()*prompts.length)];
+ const host=document.getElementById("wordGame");host.classList.remove("hidden");
+ host.innerHTML=`<h2>Prompt: <span id="wordPrompt">${promptWord.toUpperCase()}</span></h2>
+ <p id="wordStatus">Loading DWYL dictionary...</p>
+ <p>Time: <strong id="wordClock">12</strong> seconds · Score: <strong id="wordScore">0</strong></p>
+ <form id="wordForm"><input id="wordInput" placeholder="Enter a matching word" disabled><button disabled>Submit</button></form>
+ <div id="wordLog"></div>`;
+ document.getElementById("wordForm").onsubmit=e=>{e.preventDefault();submitWord();};
+ loadWords().then(()=>{
+  document.getElementById("wordStatus").textContent="Dictionary loaded. Your turn!";
+  document.getElementById("wordInput").disabled=false;
+  document.querySelector("#wordForm button").disabled=false;
+  document.getElementById("wordInput").focus();startTimer();
+ }).catch(()=>document.getElementById("wordStatus").textContent="Dictionary download failed. Check your internet connection.");
 }
-
-// START A LESSON
-function startLesson(index) {
-    const lesson = lessons[activeClassroom][index];
-
-    const id = activeClassroom + "-" + index;
-    const alreadyCompleted = completed.includes(id);
-
-    document.getElementById("lessonContent").innerHTML = `
-        <div class="lesson-card">
-
-            <span class="eyebrow">
-                LESSON ${index + 1} OF 6
-            </span>
-
-            <h3>${lesson.title}</h3>
-
-            <p class="lesson-description">
-                ${lesson.description}
-            </p>
-
-            <div class="question-box">
-                <h4>🧠 Quick Challenge</h4>
-                <p>${lesson.question}</p>
-
-                <div class="answer-options">
-                    ${lesson.options.map((option, choice) => `
-                        <button
-                            class="answer-button"
-                            onclick="checkAnswer(${index}, ${choice})"
-                        >
-                            ${option}
-                        </button>
-                    `).join("")}
-                </div>
-
-                <p class="feedback" id="feedback">
-                    ${alreadyCompleted
-                        ? "🏆 You've completed this lesson! Try the question again."
-                        : "Choose your answer above!"}
-                </p>
-            </div>
-
-            <button class="back-button" onclick="openClassroom('${activeClassroom}')">
-                ← Back to lessons
-            </button>
-
-        </div>
-    `;
-
-    document.getElementById("lessonContent").scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-    });
+function startTimer(){
+ clearInterval(timer);timeLeft=12;
+ timer=setInterval(()=>{
+  timeLeft--;document.getElementById("wordClock").textContent=timeLeft;
+  if(timeLeft<=0){clearInterval(timer);endWord("Time is up. The bot wins!");}
+ },1000);
 }
-
-// CHECK ANSWER
-function checkAnswer(index, choice) {
-    const lesson = lessons[activeClassroom][index];
-    const feedback = document.getElementById("feedback");
-
-    if (!feedback) return;
-
-    if (choice === lesson.correct) {
-        feedback.textContent = "🏆 CORRECT! " + lesson.explanation;
-        feedback.style.color = "#70e1c1";
-
-        const id = activeClassroom + "-" + index;
-
-        if (!completed.includes(id)) {
-            completed.push(id);
-
-            try {
-                localStorage.setItem(
-                    "jamieCompleted",
-                    JSON.stringify(completed)
-                );
-            } catch (error) {
-                console.warn("Progress could not be saved.", error);
-            }
-
-            updateProgress();
-        }
-
-    } else {
-        feedback.textContent = "💥 NOT QUITE! Give it another shot!";
-        feedback.style.color = "#ffd477";
-    }
+function submitWord(){
+ const input=document.getElementById("wordInput"),w=input.value.trim().toLowerCase();
+ if(!/^[a-z]+$/.test(w)||!w.includes(promptWord)||!dictionary.includes(w)||usedWords.has(w)){
+  document.getElementById("wordStatus").textContent="Invalid word, repeated word, or missing prompt.";
+  return;
+ }
+ usedWords.add(w);wordScore++;
+ document.getElementById("wordScore").textContent=wordScore;
+ logWord("You",w);input.value="";clearInterval(timer);
+ input.disabled=true;document.querySelector("#wordForm button").disabled=true;
+ document.getElementById("wordStatus").textContent="Bot is thinking...";
+ setTimeout(botWord,400);
 }
-
-// CLOSE CLASSROOM
-function closeClassroom() {
-    document.getElementById("lessonArea").classList.remove("active");
-    document.getElementById("lessonArea").scrollIntoView({
-        behavior: "smooth"
-    });
-    activeClassroom = null;
+function botWord(){
+ const difficulty=document.getElementById("wordDifficulty").value;
+ let choices=dictionary.filter(w=>w.includes(promptWord)&&!usedWords.has(w));
+ if(difficulty==="easy")choices=choices.filter(w=>w.length<=7);
+ if(difficulty==="medium")choices=choices.filter(w=>w.length<=11);
+ if(!choices.length){endWord("The bot ran out of words. You win!");return;}
+ const word=choices[Math.floor(Math.random()*choices.length)];
+ usedWords.add(word);logWord("Bot",word);
+ promptWord=prompts[Math.floor(Math.random()*prompts.length)];
+ document.getElementById("wordPrompt").textContent=promptWord.toUpperCase();
+ document.getElementById("wordStatus").textContent="Your turn!";
+ const input=document.getElementById("wordInput");input.disabled=false;input.placeholder="Word containing "+promptWord;input.focus();
+ document.querySelector("#wordForm button").disabled=false;startTimer();
 }
-
-// UPDATE PROGRESS
-function updateProgress() {
-    const total = 12;
-    const count = Math.min(completed.length, total);
-    const percentage = (count / total) * 100;
-
-    document.getElementById("progressText").textContent =
-        count + " / " + total + " completed";
-
-    document.getElementById("progressFill").style.width =
-        percentage + "%";
-
-    let message = "Your learning adventure starts now!";
-
-    if (count === total) {
-        message = "🏆 AMAZING! You've completed every lesson!";
-    } else if (count >= 8) {
-        message = "🔥 You're becoming a learning champion!";
-    } else if (count >= 4) {
-        message = "⭐ Fantastic progress! Keep going!";
-    } else if (count > 0) {
-        message = "🚀 Great start! Keep learning!";
-    }
-
-    document.getElementById("progressMessage").textContent = message;
+function logWord(who,w){
+ const row=document.createElement("p");row.textContent=who+": "+w;
+ document.getElementById("wordLog").prepend(row);
+}
+function endWord(message){
+ clearInterval(timer);document.getElementById("wordStatus").textContent=message;
+ const input=document.getElementById("wordInput");if(input)input.disabled=true;
+ const button=document.querySelector("#wordForm button");if(button)button.disabled=true;
+ const again=document.createElement("button");again.textContent="Play again";again.onclick=startWord;
+ document.getElementById("wordGame").appendChild(again);
 }
 
 updateProgress();
 </script>
-
 </body>
 </html>
