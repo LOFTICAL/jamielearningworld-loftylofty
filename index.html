@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jamie's Learning World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🌎 Jamie's Learning World</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#classrooms">Classrooms</a>
+        <a href="#progress">Progress</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <div>
+            <span class="eyebrow">LEARN • PLAY • IMPROVE</span>
+            <h1>Welcome to<br>Jamie's World!</h1>
+            <p>
+                A world where you can improve your chess skills,
+                expand your vocabulary, and challenge yourself.
+            </p>
+            <a href="#classrooms" class="main-button">Explore Classrooms →</a>
+        </div>
+        <div class="hero-icon">🌎</div>
+    </section>
+
+    <section id="classrooms">
+        <h2>Your Classrooms</h2>
+        <p class="subtitle">Choose your learning adventure.</p>
+
+        <div class="classroom-grid">
+
+            <div class="classroom chess">
+                <div class="class-icon">♟️</div>
+                <span>STRATEGY</span>
+                <h3>Chess Academy</h3>
+                <p>
+                    Learn chess rules, master tactics,
+                    and become a stronger player.
+                </p>
+                <button onclick="openClassroom('chess')">
+                    Enter Classroom →
+                </button>
+            </div>
+
+            <div class="classroom wordbomb">
+                <div class="class-icon">💣</div>
+                <span>VOCABULARY</span>
+                <h3>Word Bomb Lab</h3>
+                <p>
+                    Improve your vocabulary and
+                    become faster at finding words.
+                </p>
+                <button onclick="openClassroom('wordbomb')">
+                    Enter Classroom →
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="progress">
+        <h2>Your Progress</h2>
+        <div class="progress-card">
+            <h3>Learning achievements</h3>
+            <p id="progressText">0 lessons completed</p>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lessonArea" class="lesson-area">
+        <button class="back-button" onclick="closeClassroom()">
+            ← Back to classrooms
+        </button>
+        <div id="lessonContent"></div>
+    </section>
+</main>
+
+<footer>
+    Jamie's Learning World © 2026
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
